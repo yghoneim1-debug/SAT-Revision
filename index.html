@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Vocabulary Master - Premium Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <!-- Animated Background -->
+            <div class="particles-container" id="particlesContainer"></div>
+            <div class="animated-gradient"></div>
+
+            <!-- Login Card -->
+            <div class="login-card glass-effect">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <div class="logo">
+                        <span class="logo-text">����</span>
+                        <h1>SAT Vocab<span class="highlight">Master</span></h1>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password (optional)">
+                    </div>
+
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="button-text">Login</span>
+                        <div class="ripple"></div>
+                    </button>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <button class="btn btn-secondary btn-large" id="guestBtn">
+                    <span class="button-text">Continue as Guest</span>
+                    <div class="ripple"></div>
+                </button>
+
+                <!-- Footer -->
+                <div class="login-footer">
+                    <p>Made by <span class="creator-name">Yusuf Ghoneim</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Navigation Bar -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <div class="logo-mini">📚</div>
+                    <h2 class="app-title">SAT VocabMaster</h2>
+                </div>
+
+                <div class="nav-center">
+                    <a href="#" class="nav-item" data-page="home">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-label">Home</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="vocabulary">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-label">Vocabulary</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="study">
+                        <span class="nav-icon">🎯</span>
+                        <span class="nav-label">Study</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="flashcards">
+                        <span class="nav-icon">🧠</span>
+                        <span class="nav-label">Flashcards</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="practice">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-label">Practice</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="games">
+                        <span class="nav-icon">🎮</span>
+                        <span class="nav-label">Games</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="challenge">
+                        <span class="nav-icon">🏆</span>
+                        <span class="nav-label">Challenge</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="statistics">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Statistics</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="favorites">
+                        <span class="nav-icon">❤️</span>
+                        <span class="nav-label">Favorites</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="search">
+                        <span class="nav-icon">🔍</span>
+                        <span class="nav-label">Search</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="daily">
+                        <span class="nav-icon">🔥</span>
+                        <span class="nav-label">Daily</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="review">
+                        <span class="nav-icon">📅</span>
+                        <span class="nav-label">Review</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="achievements">
+                        <span class="nav-icon">🏅</span>
+                        <span class="nav-label">Achievements</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Settings</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="profile">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+
+                <div class="nav-right">
+                    <div class="user-stats">
+                        <span class="stat-item">🔥 <span id="streak">0</span></span>
+                        <span class="stat-item">⭐ <span id="level">1</span></span>
+                        <span class="stat-item">✨ <span id="xp">0</span></span>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Container -->
+        <div class="page-container">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <div class="home-content">
+                    <!-- Welcome Section -->
+                    <div class="welcome-section">
+                        <h1 class="welcome-title">Welcome back, <span id="userName">User</span>! 👋</h1>
+                        <p class="daily-quote" id="dailyQuote">Every word learned is a step closer to success.</p>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Total Words</div>
+                                <div class="stat-value" id="totalWordsHome">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Mastered</div>
+                                <div class="stat-value" id="masteredHome">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Learning</div>
+                                <div class="stat-value" id="learningHome">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Need Review</div>
+                                <div class="stat-value" id="needReviewHome">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Quiz Score</div>
+                                <div class="stat-value" id="avgScoreHome">0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Study Today</div>
+                                <div class="stat-value" id="studyTimeHome">0m</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="progress-section">
+                        <div class="progress-card glass-effect">
+                            <h3>Today's Goal</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="todayProgressFill"></div>
+                            </div>
+                            <p class="progress-text"><span id="todayProgress">0</span> / <span id="dailyGoal">10</span> words</p>
+                        </div>
+                        <div class="progress-card glass-effect">
+                            <h3>Weekly Progress</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="weekProgressFill"></div>
+                            </div>
+                            <p class="progress-text"><span id="weekProgress">0</span> / 70 words</p>
+                        </div>
+                        <div class="progress-card glass-effect">
+                            <h3>Monthly Progress</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="monthProgressFill"></div>
+                            </div>
+                            <p class="progress-text"><span id="monthProgress">0</span> / 300 words</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary btn-large action-btn" data-page="study">
+                            📖 Study Now
+                        </button>
+                        <button class="btn btn-secondary btn-large action-btn" data-page="flashcards">
+                            🧠 Continue Learning
+                        </button>
+                        <button class="btn btn-accent btn-large action-btn" data-page="review">
+                            📅 Review Hard Words
+                        </button>
+                        <button class="btn btn-success btn-large action-btn" data-page="practice">
+                            ✏️ Take Quiz
+                        </button>
+                        <button class="btn btn-warning btn-large action-btn" data-page="daily">
+                            🔥 Daily Challenge
+                        </button>
+                        <button class="btn btn-info btn-large action-btn" data-page="games">
+                            🎮 Quick Practice
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Library Page -->
+            <div id="vocabularyPage" class="page">
+                <div class="vocab-content">
+                    <h2>📚 Vocabulary Library</h2>
+                    <div class="vocab-filters">
+                        <input type="text" id="vocabSearch" class="search-input" placeholder="Search vocabulary...">
+                        <select id="difficultyFilter" class="filter-select">
+                            <option value="">All Difficulties</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="mastered">Mastered</option>
+                            <option value="learning">Learning</option>
+                            <option value="new">New</option>
+                        </select>
+                    </div>
+                    <div class="vocab-grid" id="vocabGrid"></div>
+                </div>
+            </div>
+
+            <!-- Study Page -->
+            <div id="studyPage" class="page">
+                <div class="study-content">
+                    <h2>🎯 Study Mode</h2>
+                    <div class="study-modes">
+                        <button class="study-mode-btn" data-mode="flashcards">
+                            <div class="mode-icon">🧠</div>
+                            <div class="mode-name">Flashcards</div>
+                            <div class="mode-desc">3D Animated Flips</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="guess-meaning">
+                            <div class="mode-icon">❓</div>
+                            <div class="mode-name">Guess Meaning</div>
+                            <div class="mode-desc">Multiple Choice</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="guess-word">
+                            <div class="mode-icon">🔤</div>
+                            <div class="mode-name">Guess Word</div>
+                            <div class="mode-desc">From Definition</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="fill-blank">
+                            <div class="mode-icon">✍️</div>
+                            <div class="mode-name">Fill Blank</div>
+                            <div class="mode-desc">Complete Sentences</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="typing">
+                            <div class="mode-icon">⌨️</div>
+                            <div class="mode-name">Typing</div>
+                            <div class="mode-desc">Type the Word</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="matching">
+                            <div class="mode-icon">🔗</div>
+                            <div class="mode-name">Matching</div>
+                            <div class="mode-desc">Match Words</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="memory">
+                            <div class="mode-icon">🎴</div>
+                            <div class="mode-name">Memory Cards</div>
+                            <div class="mode-desc">Flip & Match</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="speed">
+                            <div class="mode-icon">⚡</div>
+                            <div class="mode-name">Speed Round</div>
+                            <div class="mode-desc">Beat the Clock</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="spelling">
+                            <div class="mode-icon">🎯</div>
+                            <div class="mode-name">Spelling</div>
+                            <div class="mode-desc">Spell Correctly</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="survival">
+                            <div class="mode-icon">🏃</div>
+                            <div class="mode-name">Survival Mode</div>
+                            <div class="mode-desc">Don't Miss!</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="boss-quiz">
+                            <div class="mode-icon">👹</div>
+                            <div class="mode-name">Boss Quiz</div>
+                            <div class="mode-desc">Ultimate Challenge</div>
+                        </button>
+                        <button class="study-mode-btn" data-mode="exam">
+                            <div class="mode-icon">📋</div>
+                            <div class="mode-name">Exam Mode</div>
+                            <div class="mode-desc">Realistic SAT</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcards Page -->
+            <div id="flashcardsPage" class="page">
+                <div class="flashcards-content">
+                    <div class="flashcards-header">
+                        <h2>🧠 Flashcards</h2>
+                        <div class="flashcards-controls">
+                            <select id="cardFilter" class="filter-select">
+                                <option value="all">All Words</option>
+                                <option value="favorites">Favorites</option>
+                                <option value="weak">Weak Words</option>
+                                <option value="learning">Learning</option>
+                                <option value="new">New Words</option>
+                            </select>
+                            <button class="btn btn-secondary" id="startFlashcards">Start</button>
+                        </div>
+                    </div>
+                    <div class="flashcard-viewer" id="flashcardViewer"></div>
+                </div>
+            </div>
+
+            <!-- Practice Page -->
+            <div id="practicePage" class="page">
+                <div class="practice-content">
+                    <h2>📝 Practice Quizzes</h2>
+                    <div class="quiz-options">
+                        <div class="quiz-option-card glass-effect">
+                            <h3>Quick Quiz</h3>
+                            <p>10 random questions</p>
+                            <input type="number" id="quickQuizCount" value="10" min="1" max="50">
+                            <button class="btn btn-primary" onclick="app.startQuiz('quick')">Start Quick Quiz</button>
+                        </div>
+                        <div class="quiz-option-card glass-effect">
+                            <h3>Timed Quiz</h3>
+                            <p>Beat the clock!</p>
+                            <input type="number" id="timedQuizTime" value="5" min="1" max="60"> minutes
+                            <button class="btn btn-primary" onclick="app.startQuiz('timed')">Start Timed Quiz</button>
+                        </div>
+                        <div class="quiz-option-card glass-effect">
+                            <h3>Untimed Quiz</h3>
+                            <p>Take your time</p>
+                            <input type="number" id="untimedQuizCount" value="20" min="1" max="100">
+                            <button class="btn btn-primary" onclick="app.startQuiz('untimed')">Start Untimed Quiz</button>
+                        </div>
+                        <div class="quiz-option-card glass-effect">
+                            <h3>Difficulty Mode</h3>
+                            <p>Choose your level</p>
+                            <select id="difficultyMode" class="filter-select">
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="app.startQuiz('difficulty')">Start</button>
+                        </div>
+                    </div>
+                    <div id="quizContainer"></div>
+                </div>
+            </div>
+
+            <!-- Games Page -->
+            <div id="gamesPage" class="page">
+                <div class="games-content">
+                    <h2>🎮 Learning Games</h2>
+                    <div class="games-grid">
+                        <div class="game-card glass-effect" data-game="guess-meaning">
+                            <h3>Guess the Meaning</h3>
+                            <p>Multiple choice game</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                        <div class="game-card glass-effect" data-game="guess-word">
+                            <h3>Guess the Word</h3>
+                            <p>From definition</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                        <div class="game-card glass-effect" data-game="fill-blank">
+                            <h3>Fill the Blank</h3>
+                            <p>Complete sentences</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                        <div class="game-card glass-effect" data-game="matching">
+                            <h3>Matching Game</h3>
+                            <p>Match words to meanings</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                        <div class="game-card glass-effect" data-game="memory">
+                            <h3>Memory Cards</h3>
+                            <p>Flip and match pairs</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                        <div class="game-card glass-effect" data-game="speed">
+                            <h3>Speed Round</h3>
+                            <p>Beat the timer</p>
+                            <button class="btn btn-primary">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge Mode Page -->
+            <div id="challengePage" class="page">
+                <div class="challenge-content">
+                    <h2>🏆 Challenge Mode</h2>
+                    <div class="challenge-info glass-effect">
+                        <h3>🔥 Daily Challenge</h3>
+                        <p>Complete today's challenge to earn bonus XP!</p>
+                        <div class="challenge-details">
+                            <p>Challenge: <span id="dailyChallengeType">Guess 5 meanings</span></p>
+                            <p>Reward: <span id="dailyChallengeReward">50</span> XP</p>
+                            <p>Status: <span id="dailyChallengeStatus">Not started</span></p>
+                        </div>
+                        <button class="btn btn-primary" id="startDailyChallenge">Start Challenge</button>
+                    </div>
+                    <div class="challenge-info glass-effect">
+                        <h3>🏅 Weekly Challenge</h3>
+                        <p>Master 50 words this week!</p>
+                        <div class="challenge-details">
+                            <p>Progress: <span id="weeklyProgress">0</span> / 50 words</p>
+                            <p>Status: <span id="weeklyChallengeStatus">In Progress</span></p>
+                        </div>
+                    </div>
+                    <div class="challenge-info glass-effect">
+                        <h3>💎 Monthly Challenge</h3>
+                        <p>Reach level 10 this month!</p>
+                        <div class="challenge-details">
+                            <p>Progress: <span id="monthlyProgress">0</span> / 10 levels</p>
+                            <p>Status: <span id="monthlyChallengeStatus">In Progress</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Page -->
+            <div id="statisticsPage" class="page">
+                <div class="statistics-content">
+                    <h2>📊 Statistics & Analytics</h2>
+                    <div class="stats-dashboard">
+                        <div class="stat-box glass-effect">
+                            <h3>Mastery Progress</h3>
+                            <canvas id="masteryChart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="stat-box glass-effect">
+                            <h3>Quiz Accuracy</h3>
+                            <canvas id="accuracyChart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="stat-box glass-effect">
+                            <h3>Daily Progress</h3>
+                            <canvas id="dailyChart" width="300" height="200"></canvas>
+                        </div>
+                        <div class="stat-box glass-effect">
+                            <h3>Study Sessions</h3>
+                            <canvas id="sessionsChart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Page -->
+            <div id="favoritesPage" class="page">
+                <div class="favorites-content">
+                    <h2>❤️ Favorite Words</h2>
+                    <div id="favoritesList" class="vocab-grid"></div>
+                </div>
+            </div>
+
+            <!-- Search Page -->
+            <div id="searchPage" class="page">
+                <div class="search-content">
+                    <h2>🔍 Advanced Search</h2>
+                    <div class="search-filters">
+                        <input type="text" id="advancedSearch" class="search-input" placeholder="Search word or meaning...">
+                        <select id="searchDifficulty" class="filter-select">
+                            <option value="">All Difficulties</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        <select id="searchCategory" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="adjective">Adjective</option>
+                            <option value="noun">Noun</option>
+                            <option value="verb">Verb</option>
+                            <option value="adverb">Adverb</option>
+                        </select>
+                        <select id="searchStatus" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="mastered">Mastered</option>
+                            <option value="learning">Learning</option>
+                            <option value="new">New</option>
+                        </select>
+                    </div>
+                    <div id="searchResults" class="vocab-grid"></div>
+                </div>
+            </div>
+
+            <!-- Daily Challenge Page -->
+            <div id="dailyPage" class="page">
+                <div class="daily-content">
+                    <h2>🔥 Daily Challenge</h2>
+                    <div id="dailyChallengeContainer"></div>
+                </div>
+            </div>
+
+            <!-- Review Page -->
+            <div id="reviewPage" class="page">
+                <div class="review-content">
+                    <h2>📅 Spaced Repetition Review</h2>
+                    <div class="review-info glass-effect">
+                        <p>Words due for review: <span id="reviewCount">0</span></p>
+                        <button class="btn btn-primary" id="startReview">Start Review Session</button>
+                    </div>
+                    <div id="reviewContainer"></div>
+                </div>
+            </div>
+
+            <!-- Achievements Page -->
+            <div id="achievementsPage" class="page">
+                <div class="achievements-content">
+                    <h2>🏅 Achievements</h2>
+                    <div class="achievements-grid" id="achievementsGrid"></div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settingsPage" class="page">
+                <div class="settings-content">
+                    <h2>⚙️ Settings</h2>
+                    <div class="settings-sections">
+                        <div class="settings-section glass-effect">
+                            <h3>Display</h3>
+                            <div class="setting-item">
+                                <label for="darkMode">Dark Mode</label>
+                                <input type="checkbox" id="darkMode">
+                            </div>
+                            <div class="setting-item">
+                                <label for="animationSpeed">Animation Speed</label>
+                                <select id="animationSpeed" class="filter-select">
+                                    <option value="slow">Slow</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="fast">Fast</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="fontSize">Font Size</label>
+                                <select id="fontSize" class="filter-select">
+                                    <option value="small">Small</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="large">Large</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="settings-section glass-effect">
+                            <h3>Learning</h3>
+                            <div class="setting-item">
+                                <label for="dailyGoalSetting">Daily Goal (words)</label>
+                                <input type="number" id="dailyGoalSetting" value="10" min="1" max="100">
+                            </div>
+                            <div class="setting-item">
+                                <label for="studyTarget">Study Target (minutes/day)</label>
+                                <input type="number" id="studyTarget" value="30" min="1" max="480">
+                            </div>
+                        </div>
+
+                        <div class="settings-section glass-effect">
+                            <h3>Sound & Notifications</h3>
+                            <div class="setting-item">
+                                <label for="soundToggle">Sound Effects</label>
+                                <input type="checkbox" id="soundToggle" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label for="notificationsToggle">Notifications</label>
+                                <input type="checkbox" id="notificationsToggle" checked>
+                            </div>
+                        </div>
+
+                        <div class="settings-section glass-effect">
+                            <h3>Theme</h3>
+                            <div class="color-picker">
+                                <div class="color-option" data-color="#6366f1">Indigo</div>
+                                <div class="color-option" data-color="#ec4899">Pink</div>
+                                <div class="color-option" data-color="#8b5cf6">Purple</div>
+                                <div class="color-option" data-color="#0ea5e9">Blue</div>
+                                <div class="color-option" data-color="#10b981">Green</div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section glass-effect">
+                            <h3>Data</h3>
+                            <button class="btn btn-secondary" id="exportDataBtn">Export Data</button>
+                            <button class="btn btn-secondary" id="importDataBtn">Import Data</button>
+                            <button class="btn btn-danger" id="resetDataBtn">Reset All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <div class="profile-content">
+                    <h2>👤 My Profile</h2>
+                    <div class="profile-card glass-effect">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profileAvatar">👨‍🎓</div>
+                            <div class="profile-info">
+                                <h3 id="profileName">User</h3>
+                                <p id="profileTitle">Vocabulary Legend</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-label">Total XP</span>
+                                <span class="stat-number" id="totalXP">0</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-label">Level</span>
+                                <span class="stat-number" id="currentLevel">1</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-label">Words Learned</span>
+                                <span class="stat-number" id="totalLearned">0</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-label">Streak</span>
+                                <span class="stat-number" id="currentStreak">0</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-achievements">
+                            <h4>Recent Achievements</h4>
+                            <div id="recentAchievements"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div id="quizModal" class="modal hidden">
+            <div class="modal-content glass-effect">
+                <div class="modal-header">
+                    <h3 id="quizTitle">Quiz Question</h3>
+                    <button class="modal-close" id="closeQuizModal">&times;</button>
+                </div>
+                <div class="quiz-question">
+                    <p id="questionText"></p>
+                    <div id="answersContainer"></div>
+                </div>
+                <div class="quiz-footer">
+                    <p id="quizProgress"></p>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal hidden">
+            <div class="modal-content glass-effect">
+                <div class="modal-header">
+                    <h3>Quiz Results</h3>
+                    <button class="modal-close" id="closeResultsModal">&times;</button>
+                </div>
+                <div class="results-content">
+                    <div class="result-stat">
+                        <span>Score</span>
+                        <span class="result-value" id="resultScore">0/0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span>Percentage</span>
+                        <span class="result-value" id="resultPercentage">0%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span>Grade</span>
+                        <span class="result-value" id="resultGrade">F</span>
+                    </div>
+                    <div class="result-stat">
+                        <span>XP Earned</span>
+                        <span class="result-value" id="resultXP">0</span>
+                    </div>
+                    <div id="resultDetails"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notificationToast" class="notification-toast"></div>
+
+        <!-- Confetti Container -->
+        <div id="confettiContainer"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
